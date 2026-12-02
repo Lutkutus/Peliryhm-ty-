@@ -4,8 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Five Nights At KELA Asiakaspalvelu</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+     <div id="toimisto">
+        <img id="office" src="kuvat/ovet_auki.png" alt="Toimisto">
+
+        <button id="vasenOvi">Vasen ovi</button>
+        <button id="oikeaOvi">Oikea ovi</button>
+
+        <button id="katsoKonetta">KATSO TIETOKONETTA</button>
+    </div>
+
+    <div id="koneNakyma" hidden>
+        <img id="tietokone" src="kuvat/tietokone.png" alt="Tietokone">
+
+        <button id="takaisinToimistoon">TAKAISIN TOIMISTOON</button>
+    </div>
+
     <section id="ruutu" hidden>
         <header>
             <h1>
@@ -21,6 +38,21 @@
         <div id="tyopoyta">
             <p>Tervetuloa työpöytään! Hakemuksesi on vielä käittelyssä!</p>
         </div>
+
+        <div id="kamerat" hidden>
+            <h2>Valvontakamerat</h2>
+            <p>Kamerat eivät ole vielä käytössä.</p>
+
+            <button id="Kamera1">Kamera 1</button>
+            <button id="Kamera2">Kamera 2</button>
+        </div>
+
+        <div id="hakemukset" hidden>
+            <h2>Hakemukset</h2>
+            <p>Opintotuki: Käsittelyssä</p>
+            <p>Asumistuki: Puuttuva liite</p>
+        </div>
+
     </section>
 
 

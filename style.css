@@ -1,0 +1,206 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: black;
+    color: white;
+    font-family: Consolas, monospace;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Toimisto ja tietokoneen katselunäkymä */
+
+#toimisto,
+#koneNakyma {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: black;
+}
+
+/* Kuvat ja flicker */
+
+#office,
+#tietokone {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    filter: brightness(0.58) contrast(1.08) saturate(0.85);
+    transition: filter 0.12s ease-in-out;
+
+}
+
+#tietokone {
+    cursor: pointer;
+}
+
+#office.flicker,
+#tietokone.flicker {
+    filter: brightness(0.85) contrast(1.08) saturate(0.85);
+}
+
+#tietokone {
+    cursor: pointer;
+}
+
+/* Välkkyvä valaistus */
+
+@keyframes universalFlicker {
+    0%, 74%, 78%, 82%, 100% {
+        filter: brightness(0.58) contrast(1.08) saturate(0.85);
+    }
+
+    75%, 81% {
+        filter: brightness(0.80) contrast(1.08) saturate(0.85);
+    }
+
+    76%, 79% {
+        filter: brightness(0.66) contrast(1.08) saturate(0.85);
+    }
+}
+
+/* Ovien napit piiloon */
+
+#vasenOvi,
+#oikeaOvi {
+    display: none;
+}
+
+/* FNAF-tyyliset alareunan napit */
+
+#katsoKonetta,
+#takaisinToimistoon {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 45%;
+    height: 55px;
+
+    background-color: rgba(25, 25, 25, 0.85);
+    color: white;
+    border: 2px solid #888;
+
+    font-family: Consolas, monospace;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+
+#katsoKonetta:hover,
+#takaisinToimistoon:hover {
+    background-color: rgba(100, 100, 100, 0.9);
+}
+
+/* OMAKELA.EXE */
+
+#ruutu {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 30px;
+    background-color: #101914;
+    color: #96ffae;
+}
+
+#ruutu header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 15px;
+    border-bottom: 2px solid #416b4b;
+}
+
+#ruutu h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin: 10px 0;
+}
+
+#ruutu nav {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+/* Tietokoneen napit */
+
+#ruutu button {
+    background-color: #1b3022;
+    color: #96ffae;
+    border: 1px solid #4d8c5c;
+
+    padding: 12px 20px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#ruutu button:hover {
+    background-color: #315a3c;
+}
+
+/* Työpöytä, kamerat ja hakemukset */
+
+#tyopoyta,
+#kamerat,
+#hakemukset {
+    min-height: 250px;
+    background-color: #17251c;
+    border: 1px solid #416b4b;
+    padding: 25px;
+}
+
+#tyopoyta p,
+#kamerat p,
+#hakemukset p {
+    line-height: 1.6;
+}
+
+/* Pienemmät näytöt */
+
+@media (max-width: 600px) {
+    #ruutu {
+        padding: 15px;
+    }
+
+    #ruutu header,
+    #ruutu nav {
+        flex-wrap: wrap;
+    }
+
+    #ruutu h1 {
+        font-size: 24px;
+    }
+
+    #katsoKonetta,
+    #takaisinToimistoon {
+        width: 80%;
+        height: 50px;
+        font-size: 13px;
+    }
+
+    #tyopoyta,
+    #kamerat,
+    #hakemukset {
+        padding: 15px;
+    }
+}
