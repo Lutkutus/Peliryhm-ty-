@@ -1,6 +1,8 @@
 # Peliryhm-ty-
 Meijä project :)
 
+Pelin nimi vois olla Five Nights As Opiskelija
+
 Noi kuvat on tehty tekoälyllä, mutta jos se haittaa, voin väsää ne paintissä :)
 
 Explanation, miten viholliset toimii;

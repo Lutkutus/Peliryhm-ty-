@@ -204,3 +204,37 @@ body {
         padding: 15px;
     }
 }
+
+#tungTungKuva {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(24% 29% 23% 58%);
+    pointer-events: none;
+
+    filter: brightness(0.58) contrast(1.08) saturate(0.85);
+    transition: filter 0.12s ease-in-out;
+}
+
+#office.flicker + #tungTungKuva {
+    filter: brightness(0.85) contrast(1.08) saturate(0.85);
+}
+
+#psykoosiHud {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    z-index: 100;
+}
+
+#psykoosiMittari {
+    display: block;
+    width: 200px;
+    accent-color: red;
+    margin-top: 8px;
+}

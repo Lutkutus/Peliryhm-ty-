@@ -8,8 +8,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="psykoosiHud">
+        PSYKOOSI: <span id="psykoosi">0</span>%
+        <progress id="psykoosiMittari" value="0" max="100"></progress>
+    </div>
+
      <div id="toimisto">
         <img id="office" src="kuvat/ovet_auki.png" alt="Toimisto">
+        <img id="tungTungKuva" src="kuvat/tungTung.png" hidden>
 
         <button id="vasenOvi">Vasen ovi</button>
         <button id="oikeaOvi">Oikea ovi</button>

@@ -14,6 +14,15 @@ const tyopoyta = document.querySelector("#tyopoyta");
 const kamerat = document.querySelector("#kamerat")
 const koneNakyma = document.querySelector("#koneNakyma");
 
+// Psykoosi ja triple T
+
+const tungTungKuva = document.querySelector("#tungTungKuva");
+const psykoosiTeksti = document.querySelector("#psykoosi");
+const psykoosiMittari = document.querySelector("#psykoosiMittari");
+
+let tungTungPaikalla = false;
+let psykoosi = 0;
+
 // Ovien tilantets
 
 let oikeaKiinni = false;
@@ -34,6 +43,10 @@ function paivitaOvet() {
     else {
         office.src = "kuvat/ovet_auki.png";
     }
+    if (vasenKiinni) {
+        tungTungPaikalla = false;
+    }
+    tungTungKuva.hidden = !tungTungPaikalla || vasenKiinni;
 }
 
 // Ovien avaus ja kiinni laitto
@@ -157,3 +170,33 @@ function flickerValo() {
 
 flickerValo();
 
+// Psykoosia
+
+const tungTungAjastin = setInterval(() => {
+
+    if (!tungTungPaikalla && !vasenKiinni) {
+        if (Math.random() < 0.05) {
+            tungTungPaikalla = true;
+        }
+    }
+
+    if (tungTungPaikalla && !vasenKiinni) {
+        psykoosi += 4;
+    } else {
+        psykoosi -= 1;
+    }
+
+    psykoosi = Math.max(0, Math.min(100, psykoosi));
+
+    psykoosiTeksti.textContent = psykoosi;
+    psykoosiMittari.value = psykoosi;
+
+    paivitaOvet();
+
+    if (psykoosi >= 100) {
+        clearInterval(tungTungAjastin);
+        alert("TUNG TUNG TUNG SAHUR - GAME OVER");
+        location.reload();
+    }
+
+}, 1000);
