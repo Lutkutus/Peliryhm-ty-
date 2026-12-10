@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="fi">
+
+<!-- Selaimen asetukset ja pelin filet -->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,16 +11,27 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- Päävalikos aloitus ja tulokset -->
+
     <main id="paavalikko">
+
+        <!-- Tung ja kohina taustal -->
+
         <div class="valikkoKuva" aria-hidden="true"></div>
         <div class="valikkoHairio" aria-hidden="true"></div>
 
         <div class="valikkoSisalto">
             <h1>Five Nights <span>as Opiskelija</span></h1>
+
+            <!-- Jatka yötä tai alota alust -->
+
             <div class="valikkoNapit">
                 <button id="aloitaPeli" type="button"><span aria-hidden="true">&#9656;</span> <span id="aloitaPeliTeksti">Aloita yö 1</span></button>
                 <button id="aloitaAlusta" type="button" hidden>Aloita alusta</button>
             </div>
+
+            <!-- Palvelimelt haetut pelitulokset -->
 
             <section id="tuloshistoria" aria-labelledby="tulosOtsikko" hidden>
                 <h2 id="tulosOtsikko">Viimeisimmät pelit</h2>
@@ -27,11 +41,15 @@
         </div>
     </main>
 
+    <!-- Ohjeet enne yövuoroo -->
+
     <section id="yoInfo" class="loppuruutu" aria-labelledby="yoInfoOtsikko" hidden>
         <div class="yoInfoSisalto">
             <p id="yoInfoNumero">Yö 1</p>
             <h2 id="yoInfoOtsikko" tabindex="-1">Objective: Ole opiskelija.</h2>
             <p id="yoInfoTeksti">Fam, eka yö. Mitä muka vois mennä pieleen?</p>
+
+            <!-- Matikat, ovet ja viholisten torjunta -->
 
             <div class="yoInfoOhjeet">
                 <section>
@@ -53,9 +71,14 @@
                     <p>Odota torjunnan jälkeen hetki. Askeleet tai suhahdus kertovat, että vieras lähti.</p>
                 </section>
             </div>
+
+            <!-- Nappulast yö käyntiin -->
+
             <button id="aloitaYo" type="button">Selvä, yövuoroon</button>
         </div>
     </section>
+
+    <!-- Yön numero, kello ja mittarit ruudul -->
 
     <div id="peliHud" hidden>
         <div id="peliYo">Yö 1</div>
@@ -70,16 +93,26 @@
         </div>
     </div>
 
+    <!-- Toimiston näkymä -->
+
     <div id="toimisto" hidden>
+
+        <!-- Ovien kuva ja Tung samas kohtaa -->
+
         <div class="toimistoKuvat">
             <img id="office" src="kuvat/toimisto/ovet_auki.png" alt="Toimisto">
             <img id="tungTungKuva" src="kuvat/toimisto/tungTung.png" alt="Tung oikealla ovella" hidden>
         </div>
+
+        <!-- Jumpscare kuva ja repliiki -->
+
         <img id="jumpscare" src="kuvat/jumpscaret/tungTungJumpscare.png" alt="" hidden>
         <p id="jumpscareTeksti" hidden></p>
 
         <button id="katsoKonetta" type="button">KATSO TIETOKONETTA</button>
     </div>
+
+    <!-- Koneen kuva ennen ku näyttö avataan -->
 
     <div id="koneNakyma" hidden>
         <img id="tietokone" src="kuvat/toimisto/tietokone.png" alt="Tietokone">
@@ -87,7 +120,12 @@
         <button id="takaisinToimistoon" type="button">TAKAISIN TOIMISTOON</button>
     </div>
 
+    <!-- Tietokone aukinais -->
+
     <section id="ruutu" hidden>
+
+        <!-- Koneen otsikko ja paluu napit -->
+
         <header>
             <h1 id="koneenOtsikko" tabindex="-1">Työpöytä</h1>
             <div class="koneenNapit">
@@ -95,6 +133,8 @@
                 <button id="poistuKoneelta" type="button">Poistu koneelta</button>
             </div>
         </header>
+
+        <!-- Työpöydält matikkaan ja kamereihin -->
 
         <nav id="tyopoyta" aria-label="Työpöydän sovellukset">
             <button id="omaNappi" class="tyopoytaKuvake" type="button">
@@ -107,14 +147,20 @@
             </button>
         </nav>
 
+        <!-- Matikka aukni ja deadline näkyvissä -->
+
         <section id="oma" aria-labelledby="matikkaOtsikko" hidden>
             <div class="omaOtsikkorivi">
                 <h2 id="matikkaOtsikko">Matematiikka</h2>
                 <p class="matikanDeadline">Palauta ennen 6 AM</p>
             </div>
 
+            <!-- Monennetko matikat menossa ja mikä lasku -->
+
             <p><span id="matikanEteneminen"></span> · Ratkaise <var>x</var>.</p>
             <p id="matikanYhtalo" class="matikanYhtalo"></p>
+
+            <!-- Tähän vastaus ja palaute sen alle -->
 
             <form id="matikkaLomake">
                 <label for="matikanVastaus">Vastaus</label>
@@ -126,12 +172,19 @@
             </form>
         </section>
 
+        <!-- Kamerit aukinais -->
+
         <section id="kamerat" aria-labelledby="koneenOtsikko" hidden>
             <div class="kameranakyma">
+
+                <!-- Valitun kamerin kuva ja nimi -->
+
                 <figure class="kameraruutu">
                     <img id="kameraKuva" src="kuvat/kamerat/kamera01.png" alt="CAM 1">
                     <figcaption id="kameranNimi" aria-live="polite">CAM 1</figcaption>
                 </figure>
+
+                <!-- Kartan huoneet, punane pallura ja kamerinapit -->
 
                 <div class="kameraValinnat" role="group" aria-label="Kamerakartta">
                     <div class="karttaHuone karttaRappu"></div>
@@ -152,6 +205,8 @@
         </section>
     </section>
 
+    <!-- Häviöruutu kertoo mihin yö tyssäs -->
+
     <section id="gameOver" class="loppuruutu" aria-labelledby="gameOverOtsikko" hidden>
         <div class="gameOverSisalto">
             <p id="gameOverSyy"></p>
@@ -163,6 +218,8 @@
         </div>
     </section>
 
+    <!-- Voittoruudult seuraavaan yöhön tai valikkoon -->
+
     <section id="yoSelvitty" class="loppuruutu" aria-labelledby="voittoOtsikko" hidden>
         <div>
             <h2 id="voittoOtsikko">6 AM</h2>
@@ -172,6 +229,8 @@
             <button id="palaaVoitostaValikkoon" type="button">Päävalikkoon</button>
         </div>
     </section>
+
+    <!-- Pelin taustaäänet ja efektit ladataa täältä -->
 
     <audio id="taustaAani" src="aanet/tausta.mp3" preload="metadata" loop></audio>
     <audio id="avaintenAani" src="aanet/avaimet.wav" preload="auto"></audio>
