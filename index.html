@@ -1,66 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Five Nights At KELA Asiakaspalvelu</title>
+    <title>Five Nights as Opiskelija</title>
     <script src="script.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="psykoosiHud">
-        PSYKOOSI: <span id="psykoosi">0</span>%
-        <progress id="psykoosiMittari" value="0" max="100"></progress>
+    <main id="paavalikko">
+        <div class="valikkoKuva" aria-hidden="true"></div>
+        <div class="valikkoHairio" aria-hidden="true"></div>
+
+        <div class="valikkoSisalto">
+            <h1>Five Nights <span>as Opiskelija</span></h1>
+            <div class="valikkoNapit">
+                <button id="aloitaPeli" type="button"><span aria-hidden="true">&#9656;</span> <span id="aloitaPeliTeksti">Aloita yö 1</span></button>
+                <button id="aloitaAlusta" type="button" hidden>Aloita alusta</button>
+            </div>
+
+            <section id="tuloshistoria" aria-labelledby="tulosOtsikko" hidden>
+                <h2 id="tulosOtsikko">Viimeisimmät pelit</h2>
+                <p id="tulostenTila" role="status">Haetaan tuloksia…</p>
+                <ul id="tulosLista" hidden></ul>
+            </section>
+        </div>
+    </main>
+
+    <section id="yoInfo" class="loppuruutu" aria-labelledby="yoInfoOtsikko" hidden>
+        <div class="yoInfoSisalto">
+            <p id="yoInfoNumero">Yö 1</p>
+            <h2 id="yoInfoOtsikko" tabindex="-1">Objective: Ole opiskelija.</h2>
+            <p id="yoInfoTeksti">Fam, eka yö. Mitä muka vois mennä pieleen?</p>
+
+            <div class="yoInfoOhjeet">
+                <section>
+                    <h3>Matikka ensin</h3>
+                    <p>Käänny koneelle <kbd>S</kbd>:llä. Avaa kone <kbd>W</kbd>:llä tai klikkaa näyttöä. Avaa työpöydältä <strong>Tehtävät</strong> ja palauta kaikki yön vastaukset ennen klo 6. Jos olet silloin vielä hengissä, selviät yöstä. Yö kestää kuusi minuuttia.</p>
+
+                    <h3>Pidä kämppä hengissä</h3>
+                    <p>Ovet kiinni? Kämppä alkaa tunkkaistua. Molemmat kiinni? Tuplasti huono idea. Avaa ovet, kun reitti on vapaa. Jos tunkkaisuus tai psykoosi nousee sataan, yö loppuu siihen.</p>
+                </section>
+
+                <section>
+                    <h3>Ketkä siellä liikkuu?</h3>
+                    <p>Avaa koneelta <strong>Kamerat</strong> ja seuraa rappua. CAM 1 näyttää vasemman oven edustan. <kbd>Esc</kbd> vie takaisin huoneeseen.</p>
+                    <ul>
+                        <li><strong>Kelan tarkastaja:</strong> Sammuta valot <kbd>E</kbd>:llä, kun se on ovella. Sytytä ne samalla näppäimellä, kun se lähtee.</li>
+                        <li><strong>Vuokraisäntä:</strong> Kun avaimet kilisee ja isäntä on ovella, sulje vasen ovi <kbd>A</kbd>:lla.</li>
+                        <li><strong>Tung:</strong> Jos se tuijottaa oikeasta oviaukosta, sulje oikea ovi <kbd>D</kbd>:llä ennen kuin psykoosi täyttyy.</li>
+                    </ul>
+                    <p>Odota torjunnan jälkeen hetki. Askeleet tai suhahdus kertovat, että vieras lähti.</p>
+                </section>
+            </div>
+            <button id="aloitaYo" type="button">Selvä, yövuoroon</button>
+        </div>
+    </section>
+
+    <div id="peliHud" hidden>
+        <div id="peliYo">Yö 1</div>
+        <div id="peliKello">12 AM</div>
+        <div>
+            PSYKOOSI: <span id="psykoosi">0</span>%
+            <progress id="psykoosiMittari" value="0" max="100" aria-label="Psykoosi"></progress>
+        </div>
+        <div title="Avaa molemmat ovet tuulettaaksesi">
+            TUNKKAISUUS: <span id="tunkkaisuus">0</span>%
+            <progress id="tunkkaisuusMittari" value="0" max="100" aria-label="Tunkkaisuus"></progress>
+        </div>
     </div>
 
-     <div id="toimisto">
-        <img id="office" src="kuvat/ovet_auki.png" alt="Toimisto">
-        <img id="tungTungKuva" src="kuvat/tungTung.png" hidden>
+    <div id="toimisto" hidden>
+        <div class="toimistoKuvat">
+            <img id="office" src="kuvat/toimisto/ovet_auki.png" alt="Toimisto">
+            <img id="tungTungKuva" src="kuvat/toimisto/tungTung.png" alt="Tung oikealla ovella" hidden>
+        </div>
+        <img id="jumpscare" src="kuvat/jumpscaret/tungTungJumpscare.png" alt="" hidden>
+        <p id="jumpscareTeksti" hidden></p>
 
-        <button id="vasenOvi">Vasen ovi</button>
-        <button id="oikeaOvi">Oikea ovi</button>
-
-        <button id="katsoKonetta">KATSO TIETOKONETTA</button>
+        <button id="katsoKonetta" type="button">KATSO TIETOKONETTA</button>
     </div>
 
     <div id="koneNakyma" hidden>
-        <img id="tietokone" src="kuvat/tietokone.png" alt="Tietokone">
+        <img id="tietokone" src="kuvat/toimisto/tietokone.png" alt="Tietokone">
 
-        <button id="takaisinToimistoon">TAKAISIN TOIMISTOON</button>
+        <button id="takaisinToimistoon" type="button">TAKAISIN TOIMISTOON</button>
     </div>
 
     <section id="ruutu" hidden>
         <header>
-            <h1>
-                OMAKELA:EXE
-            </h1>
-            <button id="poistuKoneelta">Poistu Koneelta</button>
+            <h1 id="koneenOtsikko" tabindex="-1">Työpöytä</h1>
+            <div class="koneenNapit">
+                <button id="tyopoytaNappi" type="button" hidden>Takaisin työpöydälle</button>
+                <button id="poistuKoneelta" type="button">Poistu koneelta</button>
+            </div>
         </header>
-        <nav>
-            <button id="kameraNappi">Avaa Kamerat</button>
-            <button id="hakemusNappi">Hakemukset</button>
+
+        <nav id="tyopoyta" aria-label="Työpöydän sovellukset">
+            <button id="omaNappi" class="tyopoytaKuvake" type="button">
+                <span aria-hidden="true">√x</span>
+                Tehtävät
+            </button>
+            <button id="kameraNappi" class="tyopoytaKuvake" type="button">
+                <span aria-hidden="true">▣</span>
+                Kamerat
+            </button>
         </nav>
 
-        <div id="tyopoyta">
-            <p>Tervetuloa työpöytään! Hakemuksesi on vielä käittelyssä!</p>
-        </div>
+        <section id="oma" aria-labelledby="matikkaOtsikko" hidden>
+            <div class="omaOtsikkorivi">
+                <h2 id="matikkaOtsikko">Matematiikka</h2>
+                <p class="matikanDeadline">Palauta ennen 6 AM</p>
+            </div>
 
-        <div id="kamerat" hidden>
-            <h2>Valvontakamerat</h2>
-            <p>Kamerat eivät ole vielä käytössä.</p>
+            <p><span id="matikanEteneminen"></span> · Ratkaise <var>x</var>.</p>
+            <p id="matikanYhtalo" class="matikanYhtalo"></p>
 
-            <button id="Kamera1">Kamera 1</button>
-            <button id="Kamera2">Kamera 2</button>
-        </div>
+            <form id="matikkaLomake">
+                <label for="matikanVastaus">Vastaus</label>
+                <div class="vastausRivi">
+                    <input id="matikanVastaus" type="number" step="any" required aria-describedby="matikanEteneminen matikanYhtalo matikkaPalaute">
+                    <button id="matikkaPalautus" type="submit">Palauta vastaus</button>
+                </div>
+                <p id="matikkaPalaute" role="status"></p>
+            </form>
+        </section>
 
-        <div id="hakemukset" hidden>
-            <h2>Hakemukset</h2>
-            <p>Opintotuki: Käsittelyssä</p>
-            <p>Asumistuki: Puuttuva liite</p>
-        </div>
+        <section id="kamerat" aria-labelledby="koneenOtsikko" hidden>
+            <div class="kameranakyma">
+                <figure class="kameraruutu">
+                    <img id="kameraKuva" src="kuvat/kamerat/kamera01.png" alt="CAM 1">
+                    <figcaption id="kameranNimi" aria-live="polite">CAM 1</figcaption>
+                </figure>
 
+                <div class="kameraValinnat" role="group" aria-label="Kamerakartta">
+                    <div class="karttaHuone karttaRappu"></div>
+                    <div class="karttaHuone karttaKeittio"></div>
+                    <div class="karttaHuone karttaKaytava"></div>
+                    <div class="karttaHuone karttaKomero"></div>
+                    <div class="karttaHuone karttaToimisto">
+                        <span class="pelaajanPaikka" role="img" aria-label="Olet tässä, toimisto" title="Olet tässä"></span>
+                    </div>
+
+                    <button type="button" data-kamera="01" aria-pressed="true">CAM 1</button>
+                    <button type="button" data-kamera="02" aria-pressed="false">CAM 2</button>
+                    <button type="button" data-kamera="04" aria-pressed="false">CAM 4</button>
+                    <button type="button" data-kamera="05" aria-pressed="false">CAM 5</button>
+                    <button type="button" data-kamera="06" aria-pressed="false">CAM 6</button>
+                </div>
+            </div>
+        </section>
     </section>
 
+    <section id="gameOver" class="loppuruutu" aria-labelledby="gameOverOtsikko" hidden>
+        <div class="gameOverSisalto">
+            <p id="gameOverSyy"></p>
+            <h2 id="gameOverOtsikko">GAME OVER</h2>
+            <p id="gameOverRepliikki" hidden></p>
+            <p id="havionTallennus" class="tallennuksenTila" role="status" hidden></p>
+            <button id="yritaUudelleen" type="button">Yritä uudelleen</button>
+            <button id="palaaValikkoon" type="button">Päävalikkoon</button>
+        </div>
+    </section>
 
+    <section id="yoSelvitty" class="loppuruutu" aria-labelledby="voittoOtsikko" hidden>
+        <div>
+            <h2 id="voittoOtsikko">6 AM</h2>
+            <p id="voittoTeksti">Tehtävä palautettu. Yö selvitty.</p>
+            <p id="voitonTallennus" class="tallennuksenTila" role="status" hidden></p>
+            <button id="seuraavaYo" type="button">Seuraava yö</button>
+            <button id="palaaVoitostaValikkoon" type="button">Päävalikkoon</button>
+        </div>
+    </section>
+
+    <audio id="taustaAani" src="aanet/tausta.mp3" preload="metadata" loop></audio>
+    <audio id="avaintenAani" src="aanet/avaimet.wav" preload="auto"></audio>
+    <audio id="tungPoistuuAani" src="aanet/tungPoistuu.mp3" preload="auto"></audio>
+    <audio id="askeltenAani" src="aanet/askeleet.mp3" preload="auto"></audio>
+    <audio id="jumpscareAani" src="aanet/jumpscare.mp3" preload="auto"></audio>
 </body>
 </html>

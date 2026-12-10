@@ -1,17 +1,212 @@
 
+/* Reunat lasketaa mukaan elementin kokoon */
+
 * {
     box-sizing: border-box;
 }
+
+/* Sivun tumma tausta ja perusfontti */
 
 body {
     margin: 0;
     background-color: black;
     color: white;
-    font-family: Consolas, monospace;
+    font-family: Tahoma, Verdana, sans-serif;
 }
+
+/* Piilotetut ruudut pysyy piilos */
 
 [hidden] {
     display: none !important;
+}
+
+/* Näppäimel valittu nappi saa reunat */
+
+button:focus-visible {
+    outline: 2px solid #d6d6d6;
+    outline-offset: 4px;
+}
+
+/* Päävalikko */
+
+#paavalikko {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 66px clamp(28px, 9vw, 140px) 42px;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #0b0b0b;
+    color: #eeeeee;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+/* Ohut kehys valikon ympäril */
+
+#paavalikko::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid #dddddd23;
+    pointer-events: none;
+}
+
+/* Tungin kuva valikon oikeel puolel */
+
+.valikkoKuva {
+    position: absolute;
+    inset: 0 0 0 27%;
+    background-image: url("kuvat/jumpscaret/tungTungJumpscare.png");
+    background-size: auto 155%;
+    background-position: right -9vw top 8%;
+    background-repeat: no-repeat;
+    filter: saturate(0.56) brightness(1.2) contrast(1.08);
+    mask-image: radial-gradient(ellipse at 63% 45%, black 13%, #000c 42%, transparent 76%);
+}
+
+/* Päävalikon kohina */
+
+.valikkoHairio {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-image: repeating-linear-gradient(0deg, #0005 0 1px, transparent 1px 4px);
+    pointer-events: none;
+}
+
+/* Kohinakuva raitojen pääl */
+
+.valikkoHairio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("kuvat/efektit/valikkoKohina.png") 0 0 / 240px 120px repeat;
+    mix-blend-mode: screen;
+    opacity: 0.22;
+    animation: valikonKohina 2s steps(8) infinite;
+}
+
+/* Liikutetaan valikon kohinaa */
+
+@keyframes valikonKohina {
+
+    /* Kohinan paikka kierroksen lopus */
+
+    to {
+        background-position: 240px -120px;
+    }
+}
+
+/* Otsikko ja napit valikon keskikorkeudel */
+
+.valikkoSisalto {
+    position: relative;
+    margin-block: auto;
+}
+
+/* Pääotsikko isona */
+
+.valikkoSisalto h1 {
+    margin: 0;
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(54px, 9vw, 144px);
+    font-weight: normal;
+    line-height: 0.9;
+    letter-spacing: 0.015em;
+    overflow-wrap: anywhere;
+    text-shadow: 3px 3px #303030, 0 5px 24px #000b;
+}
+
+/* Pienempi teksti otsikon alle */
+
+.valikkoSisalto h1 span {
+    display: block;
+    margin-top: 20px;
+    color: #c6c6c6;
+    font: clamp(18px, 2.1vw, 30px)/1.35 "Lucida Console", "Courier New", monospace;
+    text-shadow: 1px 2px #0c0c0c;
+}
+
+/* Napit vierekkäin tai tarvittaes allekkain */
+
+.valikkoNapit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(28px, 6vh, 68px);
+}
+
+/* Valikon aloitusnappien ulkonäkö */
+
+#aloitaPeli,
+#aloitaAlusta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 18px 10px 12px;
+    border: 1px solid #646464;
+    border-left: 3px solid #acacac;
+    background-color: #171717eb;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(16px, 2vw, 24px);
+    cursor: pointer;
+}
+
+/* Aloitusnapin nuoli */
+
+#aloitaPeli span[aria-hidden] {
+    color: #c9c9c9;
+}
+
+/* Nappi vaalenee ku se on valittuna tai hiiren alla */
+
+#aloitaPeli:hover,
+#aloitaPeli:focus-visible,
+#aloitaAlusta:hover,
+#aloitaAlusta:focus-visible {
+    border-color: #c9c9c9;
+    background-color: #303030;
+}
+
+/* Tuloshistorian laatikko */
+
+#tuloshistoria {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 20px;
+    padding: 12px 14px;
+    border: 1px solid #646464;
+    background-color: #171717eb;
+    color: #e4e4e4;
+}
+
+/* Tuloshistorian otsikon koko */
+
+#tulosOtsikko {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+/* Tulosten ja tilatekstin fontit */
+
+#tulostenTila,
+#tulosLista {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Välit tulosrivien välii */
+
+#tulosLista {
+    display: grid;
+    gap: 5px;
+    padding-left: 18px;
 }
 
 /* Toimisto ja tietokoneen katselunäkymä */
@@ -26,10 +221,23 @@ body {
     background-color: black;
 }
 
-/* Kuvat ja flicker */
+/* Toimiston kuvat */
+
+.toimistoKuvat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, 177.68vh);
+    width: min(100%, 177.68dvh);
+    aspect-ratio: 1672 / 941;
+    transform: translate(-50%, -50%);
+}
+
+/* Huoneen kuvat täyttää oman alueensa */
 
 #office,
-#tietokone {
+#tietokone,
+#tungTungKuva {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -37,43 +245,29 @@ body {
 
     filter: brightness(0.58) contrast(1.08) saturate(0.85);
     transition: filter 0.12s ease-in-out;
-
 }
+
+/* Hiiren kursori kertoo et konetta voi klikata */
 
 #tietokone {
     cursor: pointer;
 }
 
-#office.flicker,
-#tietokone.flicker {
-    filter: brightness(0.85) contrast(1.08) saturate(0.85);
+/* Valot poies */
+
+.valotPois #office,
+.valotPois #tietokone,
+.valotPois #tungTungKuva {
+    filter: brightness(0.16) saturate(0.8);
 }
 
-#tietokone {
-    cursor: pointer;
-}
+/* Tung oikeel ovel */
 
-/* Välkkyvä valaistus */
-
-@keyframes universalFlicker {
-    0%, 74%, 78%, 82%, 100% {
-        filter: brightness(0.58) contrast(1.08) saturate(0.85);
-    }
-
-    75%, 81% {
-        filter: brightness(0.80) contrast(1.08) saturate(0.85);
-    }
-
-    76%, 79% {
-        filter: brightness(0.66) contrast(1.08) saturate(0.85);
-    }
-}
-
-/* Ovien napit piiloon */
-
-#vasenOvi,
-#oikeaOvi {
-    display: none;
+#tungTungKuva {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(22% 28% 22% 57%);
+    pointer-events: none;
 }
 
 /* FNAF-tyyliset alareunan napit */
@@ -85,156 +279,870 @@ body {
     left: 50%;
     transform: translateX(-50%);
 
+    z-index: 10;
+}
+
+/* Paluunappi melkeen puolen ruudun leveyne */
+
+#takaisinToimistoon {
     width: 45%;
-    height: 55px;
+}
 
-    background-color: rgba(25, 25, 25, 0.85);
-    color: white;
-    border: 2px solid #888;
+/* Alareunan nappien koko ja värit */
 
-    font-family: Consolas, monospace;
-    font-size: 18px;
+#katsoKonetta,
+#takaisinToimistoon {
+    min-height: 55px;
+    max-width: 100%;
+    padding: 8px 14px;
+
+    background-color: rgba(24, 24, 24, 0.94);
+    color: #e4e4e4;
+    border: 1px solid #8d8d8d;
+
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 15px;
     letter-spacing: 2px;
 
     cursor: pointer;
-    z-index: 10;
     transition: background-color 0.2s;
 }
 
+/* Alareunan nappi vaalenee hiirel */
+
 #katsoKonetta:hover,
 #takaisinToimistoon:hover {
-    background-color: rgba(100, 100, 100, 0.9);
+    background-color: #414141;
 }
 
-/* OMAKELA.EXE */
+/* Tietokoneen työpöytä ja sovellukset */
+
+body.omaAuki {
+    display: flow-root;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #252525;
+}
+
+/* Tietokoneen ruudun täytteet ja värit */
 
 #ruutu {
     width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-
-    padding: 30px;
-    background-color: #101914;
-    color: #96ffae;
+    padding: 24px 30px 30px;
+    background-color: #252525;
+    color: #e4e4e4;
 }
 
-#ruutu header {
+/* Koneen sisältö keskelle ja leveys rajataa */
+
+#ruutu > header,
+#ruutu > nav,
+#ruutu > section {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+
+/* Otsikko ja napit koneen yläreunaa */
+
+#ruutu > header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 12px 20px;
 
     padding-bottom: 15px;
-    border-bottom: 2px solid #416b4b;
+    border-bottom: 3px double #939393;
 }
+
+/* Koneen otsikon teksti */
 
 #ruutu h1 {
-    font-size: 32px;
-    letter-spacing: 3px;
-    margin: 10px 0;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: clamp(20px, 4vw, 32px);
+    letter-spacing: 1px;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
-#ruutu nav {
+/* Yläpalkin napit vierekkäi */
+
+.koneenNapit {
     display: flex;
-    gap: 15px;
-    margin: 25px 0;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Pieni väli yläpalkin alle */
+
+#ruutu > nav,
+#ruutu > section {
+    margin-top: 18px;
 }
 
 /* Tietokoneen napit */
 
 #ruutu button {
-    background-color: #1b3022;
-    color: #96ffae;
-    border: 1px solid #4d8c5c;
+    background-color: #d5d5d5;
+    color: #252525;
+    border: 2px outset #a9a9a9;
 
     padding: 12px 20px;
-    font-family: Consolas, monospace;
+    font-family: Tahoma, Verdana, sans-serif;
     font-size: 15px;
+    max-width: 100%;
 
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
+/* Nappi vaalenee ku hiiri on sen päällä */
+
 #ruutu button:hover {
-    background-color: #315a3c;
+    background-color: #ebebeb;
 }
 
-/* Työpöytä, kamerat ja hakemukset */
+/* Käytöstä poistetun napin harmaa tyyli */
 
-#tyopoyta,
-#kamerat,
-#hakemukset {
+#ruutu button:disabled {
+    background-color: #dfdfdf;
+    color: #595959;
+    cursor: default;
+}
+
+/* Työpöydän kuvakkeet */
+
+#tyopoyta {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 12px;
+    min-height: clamp(210px, 42vh, 410px);
+    padding: clamp(15px, 4vw, 36px);
+    border: 1px solid #666;
+    background-color: #303030;
+    background-image: repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 5px);
+}
+
+/* Kuvake ja nimi päällekkäi */
+
+#ruutu .tyopoytaKuvake {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 10px;
+    width: 106px;
+    min-height: 104px;
+    padding: 10px 8px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: #eee;
+}
+
+/* Kuvakkeen korostus hiirel tai näppäimil */
+
+#ruutu .tyopoytaKuvake:hover,
+#ruutu .tyopoytaKuvake:focus-visible {
+    border-color: #979797;
+    background-color: #464646;
+}
+
+/* Kuvakkeen symboli omaan laatikkoon */
+
+.tyopoytaKuvake span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 2px outset #ddd;
+    background-color: #c9c9c9;
+    color: #252525;
+    font: bold 26px "Lucida Console", "Courier New", monospace;
+}
+
+/* Matikan tehtävä */
+
+#oma,
+#kamerat {
     min-height: 250px;
-    background-color: #17251c;
-    border: 1px solid #416b4b;
+    border: 2px ridge #a3a3a3;
     padding: 25px;
 }
 
-#tyopoyta p,
-#kamerat p,
-#hakemukset p {
-    line-height: 1.6;
+/* Matikkasivun vaalee tausta */
+
+#oma {
+    background-color: #e6e6e6;
+    color: #252525;
+}
+
+/* Matikan otsikko ja deadline samal rivillä jos mahtuu */
+
+.omaOtsikkorivi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #a9a9a9;
+}
+
+/* Otsikon ja deadlinen oletusvälit pois */
+
+.omaOtsikkorivi h2,
+.matikanDeadline {
+    margin: 0;
+}
+
+/* Deadline lihavoitun */
+
+.matikanDeadline {
+    color: #3b3b3b;
+    font-weight: bold;
+}
+
+/* Yhtälö isommalla fontil */
+
+.matikanYhtalo {
+    margin-block: 14px 22px;
+    font: bold clamp(24px, 5vw, 34px) "Lucida Console", "Courier New", monospace;
+}
+
+/* Lomakkeen osat allekkai */
+
+#matikkaLomake {
+    display: grid;
+    gap: 8px;
+}
+
+/* Vastaus ja nappi vierekkäi jos mahtuu */
+
+.vastausRivi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Vastauskentän koko ja reunat */
+
+#matikanVastaus {
+    width: min(100%, 180px);
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #777;
+    background-color: #f7f7f7;
+    color: #252525;
+    font: inherit;
+}
+
+/* Valitun vastauskentän reunus */
+
+#matikanVastaus:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+}
+
+/* Palauteelle tilaa ettei lomake pompi */
+
+#matikkaPalaute {
+    min-height: 1.5em;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Valvontakamerat */
+
+#kamerat {
+    background-color: #222;
+    color: #eee;
+    border-color: #525252;
+}
+
+/* Kamerikuva ja kartta vierekkäi */
+
+.kameranakyma {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 26vw, 350px);
+    align-items: start;
+    gap: 16px;
+}
+
+/* Kameriruudun kehys */
+
+.kameraruutu {
+    position: relative;
+    margin: 0;
+    border: 2px solid #494949;
+    background-color: #111;
+}
+
+/* Kamerikuva himmeemmäks ja oikeeseen kuvasuhteeseen */
+
+#kameraKuva {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    filter: brightness(0.55) contrast(0.94);
+}
+
+/* Kamerin kohinat */
+
+.kameraruutu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("kuvat/efektit/gameOverKohina.gif") center / cover;
+    opacity: 0.07;
+    pointer-events: none;
+}
+
+/* CAM nimi kuvan vasempaan yläkulmaan */
+
+#kameranNimi {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    padding: 6px 8px;
+    background-color: #111d;
+    color: #eee;
+    font: 13px "Lucida Console", "Courier New", monospace;
+}
+
+/* Kartan ruudukko ja tumma laatikko */
+
+.kameraValinnat {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(40px, auto));
+    gap: 5px;
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    border: 1px solid #525252;
+    background-color: #171717;
+}
+
+/* Kartan huoneille reunat */
+
+.karttaHuone {
+    border: 1px solid #8a8a8a;
+    background-color: #303030;
+}
+
+/* Rapun paikka kartas */
+
+.karttaRappu {
+    grid-area: 1 / 3 / 3 / 9;
+}
+
+/* Keittiön paikka kartas */
+
+.karttaKeittio {
+    grid-area: 3 / 1 / 5 / 3;
+}
+
+/* Käytävän paikka kartas */
+
+.karttaKaytava {
+    grid-area: 3 / 3 / 5 / 5;
+}
+
+/* Komeron paikka kartas */
+
+.karttaKomero {
+    grid-area: 3 / 5 / 5 / 7;
+}
+
+/* Toimisto ja pelaajan merkki sen keskelle */
+
+.karttaToimisto {
+    grid-area: 5 / 3 / 7 / 7;
+    display: grid;
+    place-items: center;
+    background-color: #3a3a3a;
+}
+
+/* Punane pallura toimistos */
+
+.pelaajanPaikka {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: #ff5353;
+    box-shadow: 0 0 0 3px #1a1a1a;
+}
+
+/* Kameroiden paikat kartalla */
+
+[data-kamera="01"] {
+    grid-area: 4 / 3 / 5 / 5;
+}
+
+/* CAM 2 keittiön kohalle */
+
+[data-kamera="02"] {
+    grid-area: 3 / 1 / 4 / 3;
+}
+
+/* CAM 4 porrastasanteelle */
+
+[data-kamera="04"] {
+    grid-area: 1 / 3 / 2 / 5;
+}
+
+/* CAM 5 portaisiin */
+
+[data-kamera="05"] {
+    grid-area: 2 / 5 / 3 / 7;
+}
+
+/* CAM 6 rapun ovelle */
+
+[data-kamera="06"] {
+    grid-area: 1 / 7 / 2 / 9;
+}
+
+/* Kamerinappien koko ja värit */
+
+#ruutu .kameraValinnat button {
+    z-index: 1;
+    place-self: center;
+    min-height: 32px;
+    padding: 4px 5px;
+    border: 1px solid #989898;
+    background-color: #1c1c1c;
+    color: #eee;
+    font: 11px "Lucida Console", "Courier New", monospace;
+    white-space: nowrap;
+}
+
+/* Kamerinappi vaalenee hiirel */
+
+#ruutu .kameraValinnat button:hover {
+    background-color: #484848;
+}
+
+/* Valittu kamera */
+
+#ruutu .kameraValinnat button[aria-pressed="true"] {
+    border-color: #eee;
+    background-color: #eee;
+    color: #151515;
 }
 
 /* Pienemmät näytöt */
 
+@media (max-width: 760px) {
+
+    /* Kuva ja kartta allekkai */
+
+    .kameranakyma {
+        grid-template-columns: 1fr;
+    }
+
+    /* Kartta keskelle */
+
+    .kameraValinnat {
+        justify-self: center;
+    }
+
+    /* Valikon sisältö alemmas pienel ruudul */
+
+    #paavalikko {
+        justify-content: flex-end;
+        padding: clamp(155px, 44vh, 360px) 26px 28px;
+    }
+
+    /* Valikon sisällöltä ylimääränen väli pois */
+
+    .valikkoSisalto {
+        margin-block: 0;
+    }
+
+    /* Otsikon koko pienel näytöl */
+
+    .valikkoSisalto h1 {
+        font-size: clamp(44px, 13vw, 90px);
+    }
+
+    /* Tung keskelle pienes valikos */
+
+    .valikkoKuva {
+        inset: 0 0 21% 0;
+        background-size: auto 145%;
+        background-position: center top 5%;
+        mask-image: radial-gradient(ellipse at 55% 40%, black 16%, #000d 38%, transparent 73%);
+    }
+}
+
+/* Lisämuutokset vielä pienemmäl ruudul */
+
 @media (max-width: 600px) {
+
+    /* Koneen ruudun sisäreunat pienemmiks */
+
     #ruutu {
-        padding: 15px;
+        padding: 20px 15px 15px;
     }
 
-    #ruutu header,
-    #ruutu nav {
-        flex-wrap: wrap;
+    /* Paluunappi leveemmäks */
+
+    #takaisinToimistoon {
+        width: 80%;
     }
 
-    #ruutu h1 {
-        font-size: 24px;
-    }
+    /* Alareunan napit matalammiks */
 
     #katsoKonetta,
     #takaisinToimistoon {
-        width: 80%;
-        height: 50px;
+        min-height: 50px;
         font-size: 13px;
     }
 
-    #tyopoyta,
-    #kamerat,
-    #hakemukset {
+    /* Sovellusten sisäreunat pienemmiks */
+
+    #oma,
+    #kamerat {
         padding: 15px;
     }
 }
 
-#tungTungKuva {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    clip-path: inset(24% 29% 23% 58%);
-    pointer-events: none;
+/* Kello ja mittarit oikeeseen yläkulmaan */
 
-    filter: brightness(0.58) contrast(1.08) saturate(0.85);
-    transition: filter 0.12s ease-in-out;
-}
-
-#office.flicker + #tungTungKuva {
-    filter: brightness(0.85) contrast(1.08) saturate(0.85);
-}
-
-#psykoosiHud {
+#peliHud {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    color: white;
-    background-color: rgba(0, 0, 0, 0.7);
-    padding: 15px;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 8px 14px;
+    width: min(330px, calc(100% - 32px));
+    color: #e4e4e4;
+    background-color: rgba(24, 24, 24, 0.94);
+    border: 1px solid #6c6c6c;
+    padding: 12px;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 13px;
     z-index: 100;
 }
 
-#psykoosiMittari {
+/* Kone aukni, mittarit ruudun yläpuolelle */
+
+body.omaAuki #peliHud {
+    position: static;
+    margin: 16px 16px 0 auto;
+}
+
+/* Yön numero ja kello lihavoituna */
+
+#peliYo,
+#peliKello {
+    font-weight: bold;
+}
+
+/* Kello isompana oikeel */
+
+#peliKello {
+    justify-self: end;
+    font-size: 18px;
+}
+
+/* Mittaripalkkien koko ja väri */
+
+#peliHud progress {
     display: block;
-    width: 200px;
-    accent-color: red;
+    width: 100%;
+    accent-color: #a6a6a6;
     margin-top: 8px;
+}
+
+/* Tunkkaisuusmittarin vaaleempi väri */
+
+#tunkkaisuusMittari {
+    accent-color: #e4e4e4;
+}
+
+/* Jumpscare ja loppuruudut */
+
+#jumpscare {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: clamp(460px, 68vw, 1100px);
+    height: auto;
+    transform: translate(-41%, -25%);
+    filter: brightness(0.85);
+    pointer-events: none;
+}
+
+/* Ihmishahmojen jumpscare ylemmäs */
+
+#jumpscare.ihmisJumpscare {
+    top: 18%;
+    width: clamp(470px, 85vw, 1250px);
+    transform: translate(-50%, -5%);
+}
+
+/* Vuokraisännän kuva eri kohtaan */
+
+#jumpscare[src$="/vuokraisantaJumpscare.png"] {
+    top: 50%;
+    width: clamp(440px, 85vw, 1100px);
+    transform: translate(-50%, -40%);
+}
+
+/* Jumpscaren repliiki alareunaan */
+
+#jumpscareTeksti {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    padding: 8px 12px;
+    transform: translateX(-50%);
+    background-color: #111e;
+    color: #eee;
+    text-align: center;
+}
+
+/* Loppuruutu peittää koko näytön */
+
+.loppuruutu {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow: auto;
+    background-color: #080808;
+    text-align: center;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+/* Game Overin kohinatausta */
+
+#gameOver::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(ellipse at center, #000c 0%, #0005 56%, #000c 100%),
+        url("kuvat/efektit/gameOverKohina.gif");
+    background-position: center;
+    background-size: cover;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Game Overin tekstit kohinan päälle */
+
+.gameOverSisalto {
+    position: relative;
+}
+
+/* Loppuruudun tekstien tyylit */
+
+.loppuruutu p {
+    margin: 0 0 12px;
+    color: #d3d3d3;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+}
+
+/* Voittotekstin välit */
+
+#yoSelvitty p {
+    margin: 14px 0 0;
+    letter-spacing: normal;
+}
+
+/* Häviön repliikin koko */
+
+#gameOverRepliikki {
+    margin: 14px 0 0;
+    font-size: 15px;
+    letter-spacing: normal;
+}
+
+/* Tallennusviestin paikka */
+
+.loppuruutu .tallennuksenTila {
+    margin: 12px 0 0;
+    letter-spacing: normal;
+}
+
+/* Loppuruudun iso otsikko */
+
+.loppuruutu h2 {
+    margin: 0;
+    font-size: clamp(32px, 9vw, 112px);
+    font-weight: normal;
+    text-shadow: 3px 4px #121212;
+}
+
+/* Loppuruudun nappien värit ja koko */
+
+.loppuruutu button {
+    min-height: 44px;
+    margin-top: 32px;
+    padding: 9px 16px;
+    border: 1px solid #969696;
+    background-color: #191919;
+    color: #eeeeee;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Loppuruudun nappi vaalenee hiirel */
+
+.loppuruutu button:hover {
+    background-color: #363636;
+}
+
+/* Ohjeet ennen yötä */
+
+#yoInfo {
+    place-items: start center;
+    padding: clamp(14px, 3vw, 24px);
+    background: linear-gradient(#080808e8, #080808f5),
+        url("kuvat/efektit/valikkoKohina.png") center / 240px 120px repeat;
+    text-align: left;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+/* Ohjelaatikko keskelle */
+
+.yoInfoSisalto {
+    width: min(100%, 980px);
+    margin: auto 0;
+    padding: clamp(18px, 4vw, 32px);
+    border: 1px solid #646464;
+    border-top: 4px solid #aaa;
+    background-color: #141414;
+}
+
+/* Ohjeruudun iso otsikko */
+
+#yoInfoOtsikko {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 6vw, 64px);
+    line-height: 1.05;
+    text-shadow: none;
+    outline: none;
+}
+
+/* Yökohtasen tekstin koko */
+
+#yoInfoTeksti {
+    margin: 16px 0 0;
+    font-size: clamp(17px, 2vw, 21px);
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+
+/* Ohjeet kahteen palstaan */
+
+.yoInfoOhjeet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #646464;
+}
+
+/* Ohjeitten väliotsikot */
+
+.yoInfoOhjeet h3 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+/* Väli kun tekstin jälkeen tulee uus otsikko */
+
+.yoInfoOhjeet p + h3 {
+    margin-top: 24px;
+}
+
+/* Ohjeiden leipäteksti ja lista */
+
+.yoInfoOhjeet p,
+.yoInfoSisalto ul {
+    margin: 0 0 12px;
+    font-size: clamp(16px, 1.6vw, 17px);
+    line-height: 1.5;
+    letter-spacing: normal;
+}
+
+/* Listan sisennys */
+
+.yoInfoSisalto ul {
+    padding-left: 21px;
+}
+
+/* Listan kohtien välit */
+
+.yoInfoSisalto li + li {
+    margin-top: 6px;
+}
+
+/* Näppäinohjeet omiin pikkulaatikoihin */
+
+.yoInfoOhjeet kbd {
+    padding: 1px 5px;
+    border: 1px solid #666;
+    font-size: 0.9em;
+}
+
+/* Yövuoroon napin koko */
+
+#aloitaYo {
+    margin-top: 16px;
+    font-size: 17px;
+}
+
+/* Ohjeet pienel ruudul */
+
+@media (max-width: 680px) {
+
+    /* Palstat allekkai */
+
+    .yoInfoOhjeet {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* Liikkuvat kohinat pois jos käyttäjä haluu vähemmän liikettä */
+
+@media (prefers-reduced-motion: reduce) {
+
+    /* Valikon animaatio kii */
+
+    .valikkoHairio::before {
+        animation: none;
+    }
+
+    /* Kameriin paikoillaan pysyvä kohina */
+
+    .kameraruutu::after {
+        background-image: url("kuvat/efektit/valikkoKohina.png");
+    }
+
+    /* Game Overiin paikoillaan pysyvä kohina */
+
+    #gameOver::before {
+        background-image:
+            radial-gradient(ellipse at center, #000c 0%, #0005 56%, #000c 100%),
+            url("kuvat/efektit/valikkoKohina.png");
+    }
 }
