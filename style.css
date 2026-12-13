@@ -142,7 +142,8 @@ button:focus-visible {
 /* Valikon aloitusnappien ulkonäkö */
 
 #aloitaPeli,
-#aloitaAlusta {
+#aloitaAlusta,
+.demoNapit button {
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -168,9 +169,33 @@ button:focus-visible {
 #aloitaPeli:hover,
 #aloitaPeli:focus-visible,
 #aloitaAlusta:hover,
-#aloitaAlusta:focus-visible {
+#aloitaAlusta:focus-visible,
+.demoNapit button:hover,
+.demoNapit button:focus-visible {
     border-color: #c9c9c9;
     background-color: #303030;
+}
+
+/* Demovalikko aloitusnappien alle */
+
+.valikkoDemo {
+    margin-top: 16px;
+}
+
+.valikkoDemo summary {
+    width: fit-content;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.demoNapit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.demoNapit button {
+    font-size: 15px;
 }
 
 /* Tuloshistorian laatikko */
@@ -1004,6 +1029,129 @@ body.omaAuki #peliHud {
 
 .loppuruutu button:hover {
     background-color: #363636;
+}
+
+/* Sanomalehti auki pelin lopus */
+
+#yoSelvitty.sanomalehti {
+    place-items: start center;
+    padding: clamp(12px, 4vw, 40px);
+    background: radial-gradient(ellipse at center, #303030, #0b0b0b 78%);
+    color: #181818;
+    text-align: left;
+    font-family: "Courier New", monospace;
+}
+
+/* Vaalee paperi ja painetun lehden reunat */
+
+.sanomalehti .voitonSisalto {
+    width: min(100%, 900px);
+    margin: auto 0;
+    padding: clamp(14px, 4vw, 34px);
+    border: 1px solid #9a9a9a;
+    background: repeating-linear-gradient(0deg, #00000006 0 1px, transparent 1px 3px), #deddd9;
+    box-shadow: 5px 7px 0 #8e8d89, 0 16px 36px #000a;
+}
+
+/* Lehden nimi mustas yläpalkis ja painos alle */
+
+#yoSelvitty #lehdenNimi {
+    margin: 0;
+    padding: 8px 0;
+    background: #151515;
+    color: #f0efeb;
+    text-align: center;
+    font: bold clamp(26px, 6vw, 54px) Georgia, serif;
+    text-transform: uppercase;
+}
+
+#yoSelvitty #lehtiPainos {
+    margin: 0 0 16px;
+    padding: 6px 0;
+    border-bottom: 4px double #181818;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Uutisen otsikko ja teksti */
+
+.sanomalehti #voittoOtsikko {
+    font-size: clamp(25px, 5vw, 51px);
+    font-weight: bold;
+    line-height: 1.05;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+}
+
+#yoSelvitty.sanomalehti p {
+    color: #191919;
+}
+
+/* Mustavalkonen kuva ja uutinen vierekkäi */
+
+.sanomalehti .lehtiJuttu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(14px, 3vw, 26px);
+    margin-top: 16px;
+}
+
+#lehtiKuva {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 2px solid #242424;
+    filter: grayscale(1) contrast(1.12);
+}
+
+#yoSelvitty.sanomalehti #voittoTeksti {
+    margin-top: 0;
+    font-size: clamp(15px, 2vw, 19px);
+    line-height: 1.5;
+}
+
+/* Punakynällä ympyröity kohta */
+
+#yoSelvitty #lehtiNosto {
+    width: fit-content;
+    max-width: 100%;
+    margin: 16px 0 0;
+    padding: 7px 14px;
+    border: 3px solid #aa2521;
+    border-radius: 48% 53% 46% 52%;
+    font-weight: bold;
+    transform: rotate(-3deg);
+}
+
+@media (max-width: 580px) {
+    .sanomalehti .lehtiJuttu {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Bonusyön kysymys ja napit jutun alle */
+
+#yoSelvitty #bonusKysymys {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #767676;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.sanomalehti .voittoNapit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.sanomalehti .voittoNapit button {
+    margin-top: 0;
+    max-width: 100%;
 }
 
 /* Ohjeet ennen yötä */

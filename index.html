@@ -31,6 +31,16 @@
                 <button id="aloitaAlusta" type="button" hidden>Aloita alusta</button>
             </div>
 
+            <!-- Demossa suoraa loppuihin -->
+
+            <details class="valikkoDemo">
+                <summary>Demo – näytä loput</summary>
+                <div class="demoNapit">
+                    <button id="demoYksi" type="button">Yön 5 loppu</button>
+                    <button id="demoKaksi" type="button">Yön 6 loppu</button>
+                </div>
+            </details>
+
             <!-- Palvelimelt haetut pelitulokset -->
 
             <section id="tuloshistoria" aria-labelledby="tulosOtsikko" hidden>
@@ -66,7 +76,7 @@
                     <ul>
                         <li><strong>Kelan tarkastaja:</strong> Sammuta valot <kbd>E</kbd>:llä, kun se on ovella. Sytytä ne samalla näppäimellä, kun se lähtee.</li>
                         <li><strong>Vuokraisäntä:</strong> Kun avaimet kilisee ja isäntä on ovella, sulje vasen ovi <kbd>A</kbd>:lla.</li>
-                        <li><strong>Tung:</strong> Jos se tuijottaa oikeasta oviaukosta, sulje oikea ovi <kbd>D</kbd>:llä ennen kuin psykoosi täyttyy.</li>
+                        <li><strong>Tung:</strong> Kun valot ovat pois, Tung yrittää ilmestyä 6 sekunnin välein. Valot päällä väli on 12 sekuntia. Jos se tuijottaa oviaukosta, sulje oikea ovi <kbd>D</kbd>:llä ennen kuin psykoosi täyttyy.</li>
                     </ul>
                     <p>Odota torjunnan jälkeen hetki. Askeleet tai suhahdus kertovat, että vieras lähti.</p>
                 </section>
@@ -221,13 +231,29 @@
     <!-- Voittoruudult seuraavaan yöhön tai valikkoon -->
 
     <section id="yoSelvitty" class="loppuruutu" aria-labelledby="voittoOtsikko" hidden>
-        <div>
-            <h2 id="voittoOtsikko">6 AM</h2>
-            <p id="voittoTeksti">Tehtävä palautettu. Yö selvitty.</p>
+        <article class="voitonSisalto">
+
+            <!-- Lehden nimi ja jatkokysymys näkyy loppuöinä -->
+
+            <header id="lehtiYlapalkki" hidden>
+                <p id="lehdenNimi">Skibidi News</p>
+                <p id="lehtiPainos"></p>
+            </header>
+            <h2 id="voittoOtsikko" tabindex="-1">6 AM</h2>
+            <div class="lehtiJuttu">
+                <img id="lehtiKuva" width="640" height="480" alt="" hidden>
+                <div>
+                    <p id="voittoTeksti">Tehtävä palautettu. Yö selvitty.</p>
+                    <p id="lehtiNosto" hidden></p>
+                </div>
+            </div>
+            <p id="bonusKysymys" hidden>Haluatko jatkaa kuudennelle yölle?</p>
             <p id="voitonTallennus" class="tallennuksenTila" role="status" hidden></p>
-            <button id="seuraavaYo" type="button">Seuraava yö</button>
-            <button id="palaaVoitostaValikkoon" type="button">Päävalikkoon</button>
-        </div>
+            <div class="voittoNapit">
+                <button id="seuraavaYo" type="button">Seuraava yö</button>
+                <button id="palaaVoitostaValikkoon" type="button">Päävalikkoon</button>
+            </div>
+        </article>
     </section>
 
     <!-- Pelin taustaäänet ja efektit ladataa täältä -->

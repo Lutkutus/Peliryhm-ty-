@@ -6,6 +6,8 @@ const paavalikko = document.querySelector("#paavalikko");
 const aloitaPeli = document.querySelector("#aloitaPeli");
 const aloitaPeliTeksti = document.querySelector("#aloitaPeliTeksti");
 const aloitaAlusta = document.querySelector("#aloitaAlusta");
+const demoYksi = document.querySelector("#demoYksi");
+const demoKaksi = document.querySelector("#demoKaksi");
 
 // Yöt ja vaikeus
 
@@ -17,7 +19,13 @@ const aloitaYo = document.querySelector("#aloitaYo");
 const peliYo = document.querySelector("#peliYo");
 const yritaUudelleen = document.querySelector("#yritaUudelleen");
 const seuraavaYo = document.querySelector("#seuraavaYo");
+const voittoOtsikko = document.querySelector("#voittoOtsikko");
 const voittoTeksti = document.querySelector("#voittoTeksti");
+const lehtiYlapalkki = document.querySelector("#lehtiYlapalkki");
+const lehtiPainos = document.querySelector("#lehtiPainos");
+const lehtiKuva = document.querySelector("#lehtiKuva");
+const lehtiNosto = document.querySelector("#lehtiNosto");
+const bonusKysymys = document.querySelector("#bonusKysymys");
 
 const yot = [
     { tarkastaja: 2, isanta: 1, ovella: 14, tung: 3, psykoosi: 3, teksti: "Fam, eka yö. Mitä muka vois mennä pieleen?" },
@@ -155,9 +163,9 @@ const tarkastaja = {
     repliikki: "Sinulle on maksettu liikaa asumistukea.",
     jumpscareKuva: "kuvat/jumpscaret/kelanTarkastajaUusi.png",
     tunnus: "tarkastaja",
-    reitti: ["06", "05", "04", "01", "02"],
+    reitti: ["06", "05", "04", "01"],
     arvontavali: 3,
-    paikka: 0
+    alkupaikka: 0
 };
 
 const vuokraisanta = {
@@ -167,7 +175,7 @@ const vuokraisanta = {
     tunnus: "vuokraisanta",
     reitti: ["05", "04", "01"],
     arvontavali: 4,
-    paikka: -1
+    alkupaikka: -1
 };
 
 // Äänet
@@ -192,7 +200,6 @@ let tunkkaisuus = 0;
 // Triple T
 
 const tungTungKuva = document.querySelector("#tungTungKuva");
-const tungArvontavali = 12;
 let tungTungPaikalla = false;
 let tungLahto = 0;
 
@@ -304,13 +311,10 @@ document.addEventListener("keydown", (event) => {
 // Näytetään vain valittu ruutu
 
 function naytaPelinNakyma(nakyma) {
-    paavalikko.hidden = nakyma !== paavalikko;
-    yoInfo.hidden = nakyma !== yoInfo;
-    toimisto.hidden = nakyma !== toimisto;
-    koneNakyma.hidden = nakyma !== koneNakyma;
-    ruutu.hidden = nakyma !== ruutu;
-    gameOver.hidden = nakyma !== gameOver;
-    yoSelvitty.hidden = nakyma !== yoSelvitty;
+    const ruudut = [paavalikko, yoInfo, toimisto, koneNakyma, ruutu, gameOver, yoSelvitty];
+    for (const pelinRuutu of ruudut) {
+        pelinRuutu.hidden = pelinRuutu !== nakyma;
+    }
     peliHud.hidden = peliOhi;
     katsoKonetta.hidden = peliOhi;
     document.body.classList.toggle("omaAuki", !ruutu.hidden);
@@ -475,11 +479,22 @@ function naytaYoInfo() {
     yoInfoOtsikko.focus({ preventScroll: true });
 }
 
-//Aloitus, uus yritys ja seuraava yö menee ohjeisiin
+//Aloitus ja uus yritys menee ohjeisiin
 
 aloitaPeli.addEventListener("click", naytaYoInfo);
 yritaUudelleen.addEventListener("click", naytaYoInfo);
-seuraavaYo.addEventListener("click", naytaYoInfo);
+
+//Demossa suoraa lehtijuttuihin
+
+demoYksi.addEventListener("click", () => {
+    naytaVoittoruutu(5, true);
+});
+
+function naytaBonusDemo() {
+    naytaVoittoruutu(6, true);
+}
+
+demoKaksi.addEventListener("click", naytaBonusDemo);
 
 //Alotetaan uusiks yöst yks
 
@@ -525,12 +540,11 @@ function nollaaYonTila() {
 
     //Viholiset lähtöpaikoille ja eka kamera päälle
 
-    tarkastaja.paikka = 0;
-    tarkastaja.lahto = 0;
-    tarkastaja.seuraavaAskel = tarkastaja.arvontavali;
-    vuokraisanta.paikka = -1;
-    vuokraisanta.lahto = 0;
-    vuokraisanta.seuraavaAskel = vuokraisanta.arvontavali;
+    for (const vihollinen of [tarkastaja, vuokraisanta]) {
+        vihollinen.paikka = vihollinen.alkupaikka;
+        vihollinen.lahto = 0;
+        vihollinen.seuraavaAskel = vihollinen.arvontavali;
+    }
     vaihdaKamera(kameraNapit[0]);
 }
 
@@ -567,13 +581,21 @@ function soitaAani(aani, voimakkuus) {
 //Tung tulee tai lähtee ja psykoosi muuttuu
 
 function paivitaPsykoosi() {
+
+    //Valot poies, Tung arpoo tuplasti useemmin
+
+    let arvontavali = 12;
+    if (valotPois) {
+        arvontavali = 6;
+    }
+
     if (tungLahto > 0 && pelisekunnit >= tungLahto) {
         tungLahto = 0;
         tungTungPaikalla = false;
         paivitaToimistonKuva();
         soitaAani(tungPoistuuAani, 0.5);
     }
-    else if (!tungTungPaikalla && !oikeaKiinni && pelisekunnit % tungArvontavali === 0 && arvoLiike(yonAsetukset.tung)) {
+    else if (!tungTungPaikalla && !oikeaKiinni && pelisekunnit % arvontavali === 0 && arvoLiike(yonAsetukset.tung)) {
         tungTungPaikalla = true;
         paivitaToimistonKuva();
     }
@@ -632,12 +654,9 @@ function vihollinenOvella(vihollinen) {
             return;
         }
 
-        if (vihollinen === tarkastaja) {
-            vihollinen.paikka++;
-        }
-        else {
-            vihollinen.paikka = -1;
-        }
+        //Torjuttu viholine palaa lähtöpaikkaan
+
+        vihollinen.paikka = vihollinen.alkupaikka;
         vihollinen.lahto = 0;
         vihollinen.seuraavaAskel = pelisekunnit + yonAsetukset.ovella * 2 + 4;
         soitaAani(askeltenAani, 0.55);
@@ -673,11 +692,7 @@ function liikutaVihollista(vihollinen, toinenVihollinen, vaikeus) {
 
     // Odotetaan, jos seuraava kamera on varattu.
 
-    let seuraavaPaikka = vihollinen.paikka + 1;
-    if (kamera === "02") {
-        seuraavaPaikka = vihollinen.paikka - 1;
-    }
-
+    const seuraavaPaikka = vihollinen.paikka + 1;
     const seuraavaKamera = vihollinen.reitti[seuraavaPaikka];
     if (seuraavaKamera === toinenVihollinen.reitti[toinenVihollinen.paikka]) {
         return;
@@ -782,32 +797,70 @@ function pysaytaPeli() {
     document.body.classList.remove("valotPois");
 }
 
-//Voittoruutu ja seuraava yö auki
+//Oikeesta voitosta tulos talteen ja seuraava yö auki
 
 function voitaPeli() {
     pysaytaPeli();
     tuloksenTallennus = tallennaTulos("voitto", voitonTallennus);
+    const selvittyYo = yo;
     if (yo < yot.length) {
-        if (yo === yot.length - 1) {
-            voittoTeksti.textContent = "Kaikki viisi yötä selvitty. Bämski! Vieläkö jaksat? Kuudes yö odottaa bonuksena.";
-            seuraavaYo.textContent = "Pelaa bonusyö";
-        }
-        else {
-            voittoTeksti.textContent = "Tehtävä palautettu. Yö " + yo + " selvitty.";
-            seuraavaYo.textContent = "Seuraava yö";
-        }
         yo++;
         tallennaYo();
-        seuraavaYo.hidden = false;
+    }
+    naytaVoittoruutu(selvittyYo);
+}
+
+//Sama voittoruutu pelissä ja demossa
+
+function naytaVoittoruutu(selvittyYo, demo = false) {
+    if (demo) {
+        voitonTallennus.hidden = true;
+    }
+
+    const valmistui = selvittyYo === 5;
+    const bonusSelvitty = selvittyYo === 6;
+    const naytaLehti = valmistui || bonusSelvitty;
+    yoSelvitty.classList.toggle("sanomalehti", naytaLehti);
+    lehtiYlapalkki.hidden = !naytaLehti;
+    lehtiKuva.hidden = !naytaLehti;
+    lehtiNosto.hidden = !naytaLehti;
+    lehtiPainos.textContent = "Yö " + selvittyYo + " / 06.00";
+    bonusKysymys.hidden = !valmistui;
+    seuraavaYo.hidden = bonusSelvitty;
+    seuraavaYo.onclick = naytaYoInfo;
+    seuraavaYo.textContent = "Seuraava yö";
+    palaaVoitostaValikkoon.textContent = "Päävalikkoon";
+
+    if (valmistui) {
+        voittoOtsikko.textContent = "Viisi yötä valvonut opiskelija valmistui";
+        voittoTeksti.textContent = "Viimeinen matikan tehtävä palautui ennen aamukuutta ja tutkintotodistus tuli sähköpostiin. Ainoa työpaikka löytyi kaupan kassalta. Ensimmäinen vuoro alkaa huomenna kello kuusi.";
+        lehtiKuva.src = "kuvat/loput/kaupan-kassa.jpg";
+        lehtiKuva.alt = "Valmistunut opiskelija kaupan kassalla";
+        lehtiNosto.textContent = "Aamuvuoro klo 6";
+        seuraavaYo.textContent = "Jatka kuudennelle yölle";
+        palaaVoitostaValikkoon.textContent = "Lopeta tähän";
+        bonusKysymys.textContent = "Haluatko jatkaa kuudennelle yölle?";
+        if (demo) {
+            bonusKysymys.textContent = "Haluatko nähdä myös kuudennen yön lopun?";
+            seuraavaYo.textContent = "Näytä yön 6 loppu";
+            seuraavaYo.onclick = naytaBonusDemo;
+        }
+    }
+    else if (bonusSelvitty) {
+        voittoOtsikko.textContent = "Kuudes yö toi vakiduunin";
+        voittoTeksti.textContent = "Bonusyöstä selvinnyt valmistunut sai vakituisen ohjelmistokehittäjän paikan. Palkka on 4 800 euroa kuussa ja työ alkaa vasta yhdeksältä. Ensimmäistä kertaa viikkoon herätyskellon sai laittaa pois päältä.";
+        lehtiKuva.src = "kuvat/loput/softaduuni.jpg";
+        lehtiKuva.alt = "Valmistunut opiskelija ohjelmistokehittäjän työpisteellä";
+        lehtiNosto.textContent = "4 800 €/kk";
     }
     else {
-        voittoTeksti.textContent = "Kaikki kuusi yötä selvitty. Bämski!";
-        seuraavaYo.hidden = true;
+        voittoOtsikko.textContent = "6 AM";
+        voittoTeksti.textContent = "Tehtävä palautettu. Yö " + selvittyYo + " selvitty.";
     }
 
     naytaPelinNakyma(yoSelvitty);
-    if (seuraavaYo.hidden) {
-        palaaVoitostaValikkoon.focus();
+    if (naytaLehti) {
+        voittoOtsikko.focus();
     }
     else {
         seuraavaYo.focus();
