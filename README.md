@@ -27,4 +27,4 @@ Viimeinen commit vähän myöhässä, sillä oli ongelmia committaamisessa.
 
 ## Pelin avaaminen
 
-Avaa peli osoitteessa xxxxxx.
+Avaa peli osoitteessa 'https://peliryhm-ty.onrender.com'. 
